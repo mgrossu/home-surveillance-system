@@ -24,7 +24,7 @@ async function call<T>(path: string, method = 'GET'): Promise<T> {
   const res = await fetch(`${BASE}${path}`, { method });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error((body as any).detail ?? `HTTP ${res.status}`);
+    throw new Error((body as { detail?: string }).detail ?? `HTTP ${res.status}`);
   }
   return res.json() as Promise<T>;
 }

@@ -1,14 +1,10 @@
 /**
- * frontend/src/hooks/useCamera.ts — drop-in replacement for the Lovable original
+ * frontend/src/hooks/useCamera.ts
  *
  * Auto-detects mode on mount by pinging the backend:
  *
- *  DEV MODE  (backend unreachable) → pure getUserMedia, identical to original
+ *  DEV MODE  (backend unreachable) → pure getUserMedia (browser webcam)
  *  PROD MODE (backend reachable)   → snapshot polling + REST API control
- *
- * Exports the same interface as the original hook so Index.tsx, CameraFeed,
- * ControlBar, and DeviceSelector need zero changes — except Index.tsx passes
- * the two new fields (snapshotUrl, backendMode) to CameraFeed.
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -132,7 +128,7 @@ export function useCamera() {
     return [BACKEND_DEVICE];
   }, []);
 
-  // ── DEV actions (original useCamera logic, verbatim) ─────────────────────
+  // ── DEV actions (browser getUserMedia) ───────────────────────────────────
 
   const getDevicesDev = useCallback(async () => {
     try {
