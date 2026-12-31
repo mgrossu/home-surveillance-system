@@ -14,7 +14,7 @@ home-surveillance-system/
 │   ├── models.py        # Shared state + Pydantic schemas
 │   ├── config.py        # All settings (env vars)
 │   └── requirements.txt
-├── frontend/            # React/TypeScript UI (from glance-at-home)
+├── frontend/            # React/TypeScript UI
 │   ├── src/
 │   │   ├── api/backend.ts                        # API client
 │   │   ├── hooks/useCamera.ts                    # Auto-detects dev/prod

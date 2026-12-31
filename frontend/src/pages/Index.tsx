@@ -183,7 +183,7 @@ const Index = () => {
   );
 };
 
-// ── Helper components (unchanged from Lovable) ───────────────────────────────
+// ── Helper components ────────────────────────────────────────────────────────
 
 interface StatusBadgeProps {
   icon: React.ReactNode;
